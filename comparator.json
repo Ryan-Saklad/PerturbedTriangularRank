@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PerturbedTriangularRank.Main.triangular_order",
+    "PerturbedTriangularRank.Main.large_budget_order",
+    "PerturbedTriangularRank.Main.weighted_determinant",
+    "PerturbedTriangularRank.Main.rank_lower",
+    "PerturbedTriangularRank.Main.parametric_width",
+    "PerturbedTriangularRank.Main.split_exists",
+    "PerturbedTriangularRank.Main.tree_exists",
+    "PerturbedTriangularRank.Main.extract_width",
+    "PerturbedTriangularRank.Main.uniform_width",
+    "PerturbedTriangularRank.Main.unit_budget_submatrix",
+    "PerturbedTriangularRank.Main.large_rank_lower",
+    "PerturbedTriangularRank.Main.first_difference",
+    "PerturbedTriangularRank.Main.ordered_separation",
+    "PerturbedTriangularRank.Main.ternary_separation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

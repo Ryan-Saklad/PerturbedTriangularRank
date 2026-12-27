@@ -1,0 +1,24 @@
+name = "perturbed_triangular_rank"
+version = "0.1.0"
+description = "Sharp real rank and normalized ternary factorization width bounds for perturbed unit lower triangular matrices under a rowwise l1 error budget"
+keywords = ["perturbed triangular matrices", "matrix rank", "ternary factorization", "rowwise l1 bound", "ordered measurements"]
+license = "Apache-2.0"
+defaultTargets = ["PerturbedTriangularRank", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "PerturbedTriangularRank"
+
+[[lean_lib]]
+name = "Vendor"
+globs = ["Vendor.+"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

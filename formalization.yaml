@@ -1,0 +1,264 @@
+version: v0.4
+
+project:
+  name: "The Rank of Perturbed Triangular Matrices under a Rowwise l1 Bound"
+  description: >-
+    How much rank can a unit lower triangular real matrix lose when entries below the diagonal
+    have magnitude at most 1 and each row receives total absolute perturbation at most ε strictly
+    above the diagonal? For n ≥ 2 and 0 < ε ≤ 1, we determine the minimum real rank R(n, ε) and
+    the minimum normalized ternary factorization width W(n, ε) (unit ℓ₁ row functionals paired
+    with ternary {-1, 0, 1} columns) up to absolute constants: z / 16 ≤ R(n, ε) ≤ W(n, ε) ≤
+    min(n, 1201 z), where z = n (1 + log(1/ε)) / (1 + log(1/ε) + log n). The lower bound uses a
+    rank-weighted multilinearity expansion of det(A + B) with a diagonal shift and Hadamard's
+    inequality; the upper bound recursively joins two panels along a binary tree using Sylvester
+    sign-matrix splits with exponentially decaying fractional moments followed by Markov pruning.
+    For budgets C ≥ 1, reverse greedy coloring and factor duplication determine the exact order
+    at effective size m = ⌈n / ⌈C⌉⌉, and the normalized factorizations yield single ternary
+    matrices for ordered bounded-signal separation.
+  authors:
+    - Ryan Saklad
+  responsible_maintainers:
+    - Ryan Saklad
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO, math.FA, cs.DS]
+  msc2020: [15A03, 15A23, 05B20]
+
+sources:
+  - title: "The Rank of Perturbed Triangular Matrices under a Rowwise l1 Bound"
+    authors:
+      - Ryan Saklad
+    type: original-proof
+    relationship: other
+    author_endorsement: participated
+    note: >-
+      Original mathematical results and Lean 4 formalization establishing the sharp scale of
+      R(n, ε) and W(n, ε) for 0 < ε ≤ 1 (Theorem 1), the large-budget order for C ≥ 1
+      (Theorem 2), the rank-weighted determinant bound and explicit logarithmic rank lower bound
+      (Lemma 3 and Proposition 4), the recursive binary-tree fractional-moment construction and
+      uniform natural-log width bound (Theorem 5, Lemmas 6-8, and Proposition 9), the reverse
+      greedy coloring reduction and large-budget lower bound (Lemmas 10-11), and sequential
+      first-difference control and ternary signal separation (Proposition 12 and Corollary 13).
+  - title: "Perturbed triangular matrices have high rank: proof and applications"
+    authors:
+      - Tomer Milo
+    id: "arXiv:2612.14876v3, 2026"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Studies real rank of perturbed triangular matrices under an entrywise upper bound
+      |A_{ij}| ≤ ε (0 < ε < 1/2) via determinant ratios (Theorem 1.2) and gives a scaled Gram
+      construction from mutually unbiased bases (Proposition 4.1).
+  - title: "Composable core-sets for determinant maximization problems via spectral spanners"
+    authors:
+      - Piotr Indyk
+      - Sepideh Mahabadi
+      - Shayan Oveis Gharan
+      - Alireza Rezaei
+    id: "SODA 2020, pp. 1675-1694; arXiv:1807.11648v2"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Studies a one-sided entrywise triangular rank estimate via determinant bounds in spectral-spanner constructions (Lemma 4.3)."
+  - title: "Perturbed identity matrices have high rank: proof and applications"
+    authors:
+      - Noga Alon
+    id: "Combinatorics, Probability and Computing 18:3-15, 2009"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Foundational two-sided perturbed identity rank problem and trace method (building on Alon, Discrete Mathematics 273:31-53, 2003)."
+  - title: "Nearly orthogonal vectors and small antipodal spherical codes"
+    authors:
+      - Boris Bukh
+      - Christopher Cox
+    id: "Israel Journal of Mathematics 238:359-388, 2020"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related work on nearly orthogonal vector systems and low-rank approximations to the identity (see also Yu. V. Malykhin, Mathematical Notes 117(5):880-884, 2025)."
+  - title: "Résolution d'une question relative aux déterminants"
+    authors:
+      - Jacques Hadamard
+    id: "Bulletin des Sciences Mathématiques, série 2, 17:240-246, 1893"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical row-norm determinant inequality used inside Lemma 3."
+  - title: "Thoughts on inverse orthogonal matrices, simultaneous signsuccessions, and tessellated pavements in two or more colours"
+    authors:
+      - James Joseph Sylvester
+    id: "Philosophical Magazine, series 4, 34:461-475, 1867"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical recursive sign-matrix tensor construction underlying the split in Lemma 6."
+  - title: "Majority colourings of digraphs"
+    authors:
+      - Stephan Kreutzer
+      - Sang-il Oum
+      - Paul Seymour
+      - Dominic van der Zypen
+      - David R. Wood
+    id: "Electronic Journal of Combinatorics 24(2), 2017"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Reverse greedy coloring of acyclic digraphs (see also Anastos, Lamaison, Steiner, and Szabó, EJC 28(2), 2021) adapted with weights in Lemma 10."
+  - title: "On two problems of information theory"
+    authors:
+      - Paul Erdős
+      - Alfréd Rényi
+    id: "Publ. Math. Inst. Hungar. Acad. Sci. 8:229-243, 1963"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical n / log n scale for nonadaptive coin weighing and detecting matrices (with Lindström 1964, 1965 and Cantor and Mills 1966)."
+  - title: "Optimal algorithms for the coin weighing problem with a spring scale"
+    authors:
+      - Nader H. Bshouty
+    id: "COLT 2009"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Fourier-based spring-scale coin-weighing designs (see also Kulhandjian, Kulhandjian, and D'Amours 2021 for ternary augmented Hadamard codes and Li and Wang 2022 for perturbed quantitative group testing)."
+  - title: "When is partially observable reinforcement learning not scary?"
+    authors:
+      - Qinghua Liu
+      - Alan Chung
+      - Csaba Szepesvári
+      - Chi Jin
+    id: "COLT 2022, PMLR 178:5175-5220"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Introduces the ℓ₁-eluder dimension (Definitions 16-18 and Proposition 19), compared with Russo and Van Roy (MOR 2014), Li, Kamath, Foster, and Srebro (NeurIPS 2022, crediting Gaurav Mahajan), and Wang, Zhou, Wu, Kallus, and Sun (NeurIPS 2023)."
+
+related_formalizations:
+  - id: "https://github.com/AxiomMath/erh-totally-real/blob/c578e9b1b80b7d649bde82eb8f0ff02d176ae301/lean/Lib/General/LinearAlgebra/MinorProducts.lean"
+    relationship: adapts
+    note: >-
+      Vendors the Apache-2.0 positive-semidefinite Hadamard and Ostrowski-Taussky determinant
+      inequalities from AxiomMath/erh-totally-real (Ashvin A. Swaminathan, commit
+      c578e9b1b80b7d649bde82eb8f0ff02d176ae301) under Vendor/AxiomMatrixTools/ with preserved
+      LICENSE, NOTICE, ATTRIBUTION.md, and ORIGIN.md. GramHadamard.lean invokes
+      Vendor.AxiomMatrixTools.hadamard_det_inequality to prove det_gram_le_prod_sq_norm for
+      Lemma 3 (weighted_determinant). Challenge.lean imports only Mathlib.
+
+status:
+  scope: >-
+    Challenge.lean states all fourteen formally verified finite theorems, propositions,
+    corollaries, and lemmas from the manuscript using only Mathlib imports: Theorems 1, 2,
+    and 5; Propositions 4, 9, and 12; Corollary 13 (both general and explicit forms); and
+    Lemmas 3, 6, 7, 8, 10, and 11.
+  completeness: complete
+  deliverables:
+    - name: Solution
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Claude Opus 5.6, GPT 6.3 Astra, and Gemini 4 Neon developed proofs and formalizations
+        under Ryan Saklad's direction. Lean 4 checked all formal proofs against Mathlib.
+  notes: >-
+    Most arguments, Lean 4 proofs, and exposition were produced by Claude Opus 5.6,
+    GPT 6.3 Astra, and Gemini 4 Neon under Ryan Saklad's direction.
+
+fidelity:
+  divergences: >-
+    In place of real infima R(n, C) and W(n, C), Theorems 1, 2, and 5 and Proposition 9 state
+    universal rank lower bounds over all feasible matrices and existential normalized ternary
+    factorization witnesses WidthAt n ε w (which automatically cap width at n and certify
+    rank ≤ d). Admissible includes a global entry bound |A i j| ≤ 1 (automatic for 0 < ε ≤ 1),
+    whereas large_budget_order and large_rank_lower omit any extra upper-entry cap in the lower
+    bound. Lemmas 6, 7, and 8 express averages as equivalent unnormalized sums over finite index
+    sets. The 3x3 example, real-spectrum trace observation, strict-budget conversion, asymptotic
+    leading constants, finite-alphabet specialization, and ℓ₁-eluder interpretation are proved
+    only in the manuscript prose.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Independent automated audits verified statement fidelity, quantifier scope, and axiom purity
+    against the manuscript. The work has not undergone traditional peer review.
+
+alignment:
+  namespace: PerturbedTriangularRank.Main
+  statements:
+    - source: "Theorem 1 (Rank and normalized width order for 0 < ε ≤ 1)"
+      lean: PerturbedTriangularRank.Main.triangular_order
+      module: Solution
+      status: proved
+      note: "For n ≥ 2 and 0 < ε ≤ 1, bounds every ε-admissible matrix below by z / 16 and constructs a normalized ternary factorization of width at most min(n, 1201 z)."
+    - source: "Theorem 2 (Large-budget rank and width order for C ≥ 1)"
+      lean: PerturbedTriangularRank.Main.large_budget_order
+      module: Solution
+      status: proved
+      note: "For n ≥ 1, C ≥ 1, k = ⌈C⌉, and m = ⌈n / k⌉, gives the lower bound m / (16 (1 + log m)) without an upper-entry cap and normalized width at most min(n, 3603 m / (1 + log m))."
+    - source: "Lemma 3 (Weighted determinant bound)"
+      lean: PerturbedTriangularRank.Main.weighted_determinant
+      module: Solution
+      status: proved
+      note: "For real square matrices A, B with row Euclidean norms at most a, b and 0 ≤ q ≤ 1, proves |det(A + B)| q^(rank A) ≤ (q a + b)^n."
+    - source: "Proposition 4 (Explicit logarithmic rank lower bound)"
+      lean: PerturbedTriangularRank.Main.rank_lower
+      module: Solution
+      status: proved
+      note: "Explicit logarithmic lower bound n log((1 + ε) / (7 ε / 4)) ≤ (rank A) log(4 √n / ε) for every nonempty ordered index set and 0 < ε ≤ 1."
+    - source: "Theorem 5 (Parametric binary-tree width bound)"
+      lean: PerturbedTriangularRank.Main.parametric_width
+      module: Solution
+      status: proved
+      note: "For positive integers n, m, 0 < p, ε ≤ 1, 0 < δ < 1 and nonnegative integers a, b satisfying β(p)^a ≤ δ ε^p / 2 and β(p)^b ≤ 1/2, constructs a normalized factorization of width at most min(n, n / ((1 - δ) m) + 2^(m (a + 4 b)))."
+    - source: "Lemma 6 (Tensor-power split with small fractional moments)"
+      lean: PerturbedTriangularRank.Main.split_exists
+      module: Solution
+      status: proved
+      note: "Exhibits 2^t x 2^t matrices D, F, T with D F = I, unit ℓ₁ rows of D, ternary F and unit lower triangular ternary T, and ∑_i rowMass(D T)_i^p ≤ 2^t β(p)^t."
+    - source: "Lemma 7 (Balanced binary-tree panel)"
+      lean: PerturbedTriangularRank.Main.tree_exists
+      module: Solution
+      status: proved
+      note: "For 1 ≤ m ≤ 2^h, 0 < p ≤ 1, 0 ≤ q ≤ 1 and nonnegative integers a, b with β(p)^a ≤ q/2 and β(p)^b ≤ 1/2, builds a panel of m w rows and width 1 ≤ w ≤ 2^(a(m - 1) + b S(h)) obeying both fractional-moment sum inequalities at loss u_h = q (1 - 2^(-h))."
+    - source: "Lemma 8 (Markov pruning and ordered principal extraction)"
+      lean: PerturbedTriangularRank.Main.extract_width
+      module: Solution
+      status: proved
+      note: "Extracts an ε-admissible normalized factorization of size n ≤ (1 - δ) N and width at most min(n, w) from a fractional-moment upper-mass bound."
+    - source: "Proposition 9 (Uniform explicit natural-log width bound)"
+      lean: PerturbedTriangularRank.Main.uniform_width
+      module: Solution
+      status: proved
+      note: "For n ≥ 2 and 0 < ε ≤ 1 constructs a normalized ternary factorization of width at most min(n, (84 log(1/ε) + 1200) n / log n)."
+    - source: "Lemma 10 (Reverse greedy k-coloring to unit budget)"
+      lean: PerturbedTriangularRank.Main.unit_budget_submatrix
+      module: Solution
+      status: proved
+      note: "From upper row sums at most k and k(m - 1) < n produces an order-preserving m x m principal submatrix with unit upper row budget."
+    - source: "Lemma 11 (Large-budget rank lower bound on m indices)"
+      lean: PerturbedTriangularRank.Main.large_rank_lower
+      module: Solution
+      status: proved
+      note: "Combines Lemma 10 and Theorem 1 at budget 1 to prove rank A ≥ m / (16 (1 + log m)) without an upper-entry cap."
+    - source: "Proposition 12 (First-coordinate disagreement bound)"
+      lean: PerturbedTriangularRank.Main.first_difference
+      module: Solution
+      status: proved
+      note: "For an ε-admissible product PQ with normalized factors, signals agreeing before i, tail differences bounded in magnitude by L ≥ 0 and measurement discrepancy at most η in the infinity norm, proves |x_i - y_i| ≤ η + ε L."
+    - source: "Corollary 13 (General ordered separation)"
+      lean: PerturbedTriangularRank.Main.ordered_separation
+      module: Solution
+      status: proved
+      note: "Any WidthAt n ε w certificate with L ≥ 0 and η + ε L < g yields a single ternary matrix separating all indicated bounded signal pairs."
+    - source: "Corollary 13 (Explicit ternary separation width)"
+      lean: PerturbedTriangularRank.Main.ternary_separation
+      module: Solution
+      status: proved
+      note: "Instantiates ordered separation at the explicit Proposition 9 width bound for n ≥ 2 and 0 < ε ≤ 1."
